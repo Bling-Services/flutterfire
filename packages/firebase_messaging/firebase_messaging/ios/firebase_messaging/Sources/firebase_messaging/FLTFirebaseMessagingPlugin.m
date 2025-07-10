@@ -526,6 +526,7 @@ static const NSInteger kFLTFirebaseMessagingChannelBufferSize = 64;
 #endif
   }
 
+  #if TARGET_OS_OSX
   [GULAppDelegateSwizzler registerAppDelegateInterceptor:self];
   [GULAppDelegateSwizzler proxyOriginalDelegateIncludingAPNSMethods];
 
@@ -544,7 +545,7 @@ static const NSInteger kFLTFirebaseMessagingChannelBufferSize = 64;
                     didReceiveRemoteNotificationWithCompletionSEL,
                     method_getImplementation(donorMethod), method_getTypeEncoding(donorMethod));
   }
-#if !TARGET_OS_OSX
+#else
   // `[_registrar addApplicationDelegate:self];` alone doesn't work for notifications to be received
   // without the above swizzling This commit:
   // https://github.com/google/GoogleUtilities/pull/162/files#diff-6bb6d1c46632fc66405a524071cc4baca5fc6a1a6c0eefef81d8c3e2c89cbc13L520-L533
