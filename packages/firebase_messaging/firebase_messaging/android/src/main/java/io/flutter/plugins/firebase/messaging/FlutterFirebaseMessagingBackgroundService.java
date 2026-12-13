@@ -75,6 +75,12 @@ public class FlutterFirebaseMessagingBackgroundService extends JobIntentService 
   @Override
   public void onCreate() {
     super.onCreate();
+    // The service can be created before the InitProvider, Receiver or plugin
+    // has set the context (e.g. a process started without content providers),
+    // and the background isolate reads its callback handle through it.
+    if (ContextHolder.getApplicationContext() == null) {
+      ContextHolder.setApplicationContext(getApplicationContext());
+    }
     if (flutterBackgroundExecutor == null) {
       flutterBackgroundExecutor = new FlutterFirebaseMessagingBackgroundExecutor();
     }
