@@ -251,9 +251,12 @@ public class FlutterFirebaseMessagingBackgroundExecutor implements MethodCallHan
    * Get the users registered Dart callback handle for background messaging. Returns 0 if not set.
    */
   private long getUserCallbackHandle() {
+    Context context = ContextHolder.getApplicationContext();
+    if (context == null) {
+      return 0;
+    }
     SharedPreferences prefs =
-        ContextHolder.getApplicationContext()
-            .getSharedPreferences(FlutterFirebaseMessagingUtils.SHARED_PREFERENCES_KEY, 0);
+        context.getSharedPreferences(FlutterFirebaseMessagingUtils.SHARED_PREFERENCES_KEY, 0);
     return prefs.getLong(USER_CALLBACK_HANDLE_KEY, 0);
   }
 
@@ -263,6 +266,10 @@ public class FlutterFirebaseMessagingBackgroundExecutor implements MethodCallHan
    */
   public static void setUserCallbackHandle(long callbackHandle) {
     Context context = ContextHolder.getApplicationContext();
+    if (context == null) {
+      Log.e(TAG, "Context is null, cannot store the background message handler.");
+      return;
+    }
     SharedPreferences prefs =
         context.getSharedPreferences(FlutterFirebaseMessagingUtils.SHARED_PREFERENCES_KEY, 0);
     prefs.edit().putLong(USER_CALLBACK_HANDLE_KEY, callbackHandle).apply();
@@ -270,9 +277,12 @@ public class FlutterFirebaseMessagingBackgroundExecutor implements MethodCallHan
 
   /** Get the registered Dart callback handle for the messaging plugin. Returns 0 if not set. */
   private long getPluginCallbackHandle() {
+    Context context = ContextHolder.getApplicationContext();
+    if (context == null) {
+      return 0;
+    }
     SharedPreferences prefs =
-        ContextHolder.getApplicationContext()
-            .getSharedPreferences(FlutterFirebaseMessagingUtils.SHARED_PREFERENCES_KEY, 0);
+        context.getSharedPreferences(FlutterFirebaseMessagingUtils.SHARED_PREFERENCES_KEY, 0);
     return prefs.getLong(CALLBACK_HANDLE_KEY, 0);
   }
 
